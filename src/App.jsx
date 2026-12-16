@@ -10,8 +10,7 @@ import EmptyState from './components/EmptyState'
 import ReviewDuplicatesModal from './components/ReviewDuplicatesModal'
 import RemovalChoiceDialog from './components/RemovalChoiceDialog'
 import FeedbackModal from './components/FeedbackModal'
-import NotebookPage from './components/NotebookPage'
-import DocComposer from './components/DocComposer'
+import HosnoteBanner from './components/HosnoteBanner'
 import { get, set } from 'idb-keyval'
 
 const STORAGE_KEY = '4myteam_patients'
@@ -176,6 +175,7 @@ export default function App() {
     const [showAddForm, setShowAddForm] = useState(false)
     const [showMortalityForm, setShowMortalityForm] = useState(false)
     const [showFeedback, setShowFeedback] = useState(false)
+    const [showHosnoteBanner, setShowHosnoteBanner] = useState(true)
     const [editingPatient, setEditingPatient] = useState(null)
     const [removalCandidateId, setRemovalCandidateId] = useState(null)
     const [saveFlash, setSaveFlash] = useState(false)
@@ -639,18 +639,11 @@ export default function App() {
                 onPageChange={setActivePage}
             />
 
-            {/* Notebook Page */}
-            {activePage === 'notebook' && (
-                <NotebookPage
-                    docs={docs}
-                    onUpdateDoc={updateDoc}
-                    onDeleteDoc={deleteDoc}
-                />
+            {showHosnoteBanner && (
+                <HosnoteBanner onDismiss={() => setShowHosnoteBanner(false)} />
             )}
 
-            {/* Patients Page */}
-            {activePage === 'patients' && (
-            <main className="flex-1 w-full max-w-2xl mx-auto px-4 pt-6 pb-20">
+            <main className="flex-1 w-full max-w-2xl mx-auto px-4 pt-6 pb-28">
                 {!showAddForm && !editingPatient && !showMortalityForm ? (
                     activeTab === 'mortalities' ? (
                         <button
